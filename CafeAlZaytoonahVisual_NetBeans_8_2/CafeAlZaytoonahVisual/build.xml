@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CafeAlZaytoonahVisual" default="default" basedir=".">
+    <description>Build and run the Cafe Al-Zaytoonah Java Swing forms.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

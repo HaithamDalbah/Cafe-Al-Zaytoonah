@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CafeAlZaytoonahVisual-impl" default="default" basedir="..">
+    <target name="init">
+        <property file="nbproject/private/private.properties"/>
+        <property file="nbproject/project.properties"/>
+        <mkdir dir="${build.classes.dir}"/>
+    </target>
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" source="${javac.source}" target="${javac.target}"
+               encoding="${source.encoding}" includeantruntime="false" debug="true" classpath="${javac.classpath}"/>
+    </target>
+    <target name="compile-single" depends="compile"/>
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}">
+            <manifest><attribute name="Main-Class" value="${main.class}"/></manifest>
+        </jar>
+    </target>
+    <target name="default" depends="jar"/>
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true" classpath="${run.classpath}" failonerror="true"/>
+    </target>
+    <target name="run-single" depends="compile">
+        <java classname="${run.class}" fork="true" classpath="${run.classpath}" failonerror="true"/>
+    </target>
+    <target name="clean">
+        <property file="nbproject/project.properties"/>
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    <target name="rebuild" depends="clean,jar"/>
+</project>
